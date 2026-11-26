@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 45% 96%;
+    --foreground: 156 29% 12%;
+    --card: 43 45% 96%;
+    --card-foreground: 156 29% 12%;
+    --popover: 43 45% 96%;
+    --popover-foreground: 156 29% 12%;
+    --primary: 39 51% 45%;
+    --primary-foreground: 43 45% 96%;
+    --secondary: 41 31% 89%;
+    --secondary-foreground: 156 29% 12%;
+    --muted: 41 23% 89%;
+    --muted-foreground: 156 10% 40%;
+    --accent: 40 34% 87%;
+    --accent-foreground: 156 29% 12%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 43 45% 96%;
+    --border: 39 22% 80%;
+    --input: 39 22% 80%;
+    --ring: 39 51% 45%;
+    --radius: 0.15rem;
+
+    --ink: 156 32% 10%;
+    --ink-soft: 156 24% 16%;
+    --gold: 40 52% 55%;
+    --gold-light: 40 60% 72%;
+    --ivory: 43 45% 96%;
+    --sage: 80 12% 62%;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Poppins', system-ui, sans-serif;
+
+    --sidebar-background: 156 32% 10%;
+    --sidebar-foreground: 43 45% 96%;
+    --sidebar-primary: 40 52% 55%;
+    --sidebar-primary-foreground: 156 32% 10%;
+    --sidebar-accent: 156 24% 16%;
+    --sidebar-accent-foreground: 43 45% 96%;
+    --sidebar-border: 156 15% 25%;
+    --sidebar-ring: 40 52% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+
+  section[id], div[id="about"] {
+    scroll-margin-top: 7rem;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.3);
+    color: hsl(var(--ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--ink));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--gold) / 0.55);
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply mx-auto max-w-5xl px-5 sm:px-8;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-7xl px-5 sm:px-8;
+  }
+
+  .container-full {
+    @apply mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .celestial-grid {
+    background-image:
+      radial-gradient(circle at 12% 18%, hsl(var(--gold) / 0.12) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 83% 28%, hsl(var(--gold) / 0.1) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 62% 82%, hsl(var(--gold) / 0.08) 0 1px, transparent 1.5px);
+    background-size: 190px 190px, 250px 250px, 310px 310px;
+  }
+
+  .shadow-celestial {
+    box-shadow: 0 22px 65px hsl(var(--ink) / 0.13);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
