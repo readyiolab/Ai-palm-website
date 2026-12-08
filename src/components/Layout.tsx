@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { CursorSpotlight } from "./CursorSpotlight";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -30,6 +31,7 @@ export const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
+      <CursorSpotlight />
       <motion.main
         className="flex-1"
         variants={pageVariants}

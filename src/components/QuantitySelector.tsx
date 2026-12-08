@@ -30,7 +30,7 @@ export const QuantitySelector = ({
   };
 
   return (
-    <div className={cn("flex items-center gap-0 border border-border", className)}>
+    <div className={cn("flex items-center gap-0 overflow-hidden rounded-full border border-border", className)}>
       <Button
         variant="ghost"
         size="icon"

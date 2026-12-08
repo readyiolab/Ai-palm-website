@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -25,7 +25,7 @@
     --border: 39 22% 80%;
     --input: 39 22% 80%;
     --ring: 39 51% 45%;
-    --radius: 0.15rem;
+    --radius: 1rem;
 
     --ink: 156 32% 10%;
     --ink-soft: 156 24% 16%;
@@ -34,8 +34,9 @@
     --ivory: 43 45% 96%;
     --sage: 80 12% 62%;
 
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-serif: 'Outfit', system-ui, sans-serif;
     --font-sans: 'Poppins', system-ui, sans-serif;
+    --font-hindi: 'Noto Sans Devanagari', 'Outfit', system-ui, sans-serif;
 
     --sidebar-background: 156 32% 10%;
     --sidebar-foreground: 43 45% 96%;
@@ -67,7 +68,7 @@
   }
 
   section[id], div[id="about"] {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 5.5rem;
   }
 
   ::selection {
@@ -125,6 +126,30 @@
   .shadow-celestial {
     box-shadow: 0 22px 65px hsl(var(--ink) / 0.13);
   }
+
+  .glow-card {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  @media (pointer: fine) {
+    .glow-card:hover {
+      border-color: hsl(var(--gold) / 0.55);
+      box-shadow: 0 0 0 1px hsl(var(--gold) / 0.18), 0 18px 48px hsl(var(--gold) / 0.16);
+    }
+  }
+
+  .text-shine {
+    transition: color 0.28s ease, text-shadow 0.28s ease;
+  }
+
+  @media (pointer: fine) {
+    .text-shine:hover {
+      color: hsl(var(--gold));
+      text-shadow:
+        0 0 18px hsl(var(--gold) / 0.35),
+        0 0 42px hsl(var(--gold-light) / 0.22);
+    }
+  }
 }
 
 @layer utilities {
@@ -139,6 +164,10 @@
   .font-sans {
     font-family: var(--font-sans);
   }
+
+  .font-hindi {
+    font-family: var(--font-hindi);
+  }
 }
 
 @keyframes marquee {
@@ -149,6 +178,17 @@
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+@keyframes hero-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.hero-kenburns {
+  animation: hero-kenburns 8s ease-out forwards;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

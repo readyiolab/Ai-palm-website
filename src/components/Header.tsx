@@ -1,20 +1,58 @@
 import { useEffect, useState, type MouseEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
-import { navLinks, offer } from "@/data/astropalm";
+import { navLinks } from "@/data/astropalm";
 import { cn } from "@/lib/utils";
 
+const homeSectionIds = ["top", "features", "how-it-works", "faq", "get-report"] as const;
+
+const isRouteLink = (href: string) => href.startsWith("/") && !href.includes("#");
+
 export const Header = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState("/#top");
+  const onHome = location.pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      if (location.pathname === "/pricing") {
+        setActiveHref("/pricing");
+        return;
+      }
+
+      if (location.pathname !== "/") return;
+
+      const marker = window.scrollY + window.innerHeight * 0.28;
+      let current = "/#top";
+
+      const sections = homeSectionIds
+        .map((id) => {
+          const el = document.getElementById(id);
+          return el ? { id, top: el.offsetTop } : null;
+        })
+        .filter((section): section is { id: (typeof homeSectionIds)[number]; top: number } => Boolean(section))
+        .sort((a, b) => a.top - b.top);
+
+      for (const section of sections) {
+        if (section.top <= marker) {
+          current = section.id === "top" ? "/#top" : `/#${section.id}`;
+        }
+      }
+
+      setActiveHref(current);
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -33,55 +71,93 @@ export const Header = () => {
   const handleMobileNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
     setMobileMenuOpen(false);
-    window.history.pushState(null, "", href);
-    window.setTimeout(() => {
-      document.querySelector(href)?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start",
-      });
-    }, 350);
+
+    const go = () => {
+      if (isRouteLink(href)) {
+        navigate(href);
+        return;
+      }
+
+      const [path, hash = ""] = href.split("#");
+      const targetPath = path || "/";
+      const hashTarget = hash ? `#${hash}` : "";
+
+      if (location.pathname !== targetPath) {
+        navigate(`${targetPath}${hashTarget}`);
+        return;
+      }
+
+      if (hash) {
+        document.getElementById(hash)?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+        window.history.pushState(null, "", `${targetPath}${hashTarget}`);
+        return;
+      }
+
+      navigate(targetPath);
+    };
+
+    window.setTimeout(go, 350);
+  };
+
+  const linkIsActive = (href: string) => {
+    if (href === "/pricing") return location.pathname === "/pricing";
+    if (href === "/#top") return onHome && (activeHref === "/#top" || activeHref === "/");
+    return onHome && activeHref === href;
   };
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="bg-gold px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-ink sm:text-[11px]">
-        Limited-time offer · Complete Destiny Blueprint at ₹{offer.price}
-      </div>
+    <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "border-b bg-ink text-ivory transition-all duration-300",
-          scrolled ? "border-gold/25 shadow-celestial" : "border-ivory/10",
+          "text-ink transition-all duration-300",
+          scrolled
+            ? "border-b border-gold/25 bg-ivory/90 shadow-celestial backdrop-blur-md"
+            : "bg-transparent",
         )}
       >
-        <nav className="container-full flex h-[72px] items-center justify-between" aria-label="Main navigation">
-          <a href="#top" className="group flex items-center gap-3" aria-label="AstroPalm home">
-            <BrandMark className="h-9 w-9 text-gold transition-transform duration-500 group-hover:rotate-6" />
-            <span className="font-serif text-[28px] font-semibold leading-none tracking-tight">AstroPalm</span>
-          </a>
+        <nav className="container-full grid h-[72px] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]" aria-label="Main navigation">
+          <Link to="/" className="group flex w-fit items-center gap-3 justify-self-start" aria-label="AstroPalm home">
+            <BrandMark className="h-8 w-8 text-gold transition-transform duration-500 group-hover:rotate-6" />
+            <span className="text-lg font-semibold lowercase tracking-tight sm:text-xl">astropalm</span>
+          </Link>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-1 lg:flex">
+            <Link
+              to="/"
+              className={cn(
+                "rounded-full px-4 py-2 text-[12px] font-medium text-ink/65 transition-colors hover:text-ink",
+                linkIsActive("/#top") && "bg-gold/20 text-ink",
+              )}
+            >
+              Home
+            </Link>
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
-                className="link-underline text-[11px] font-medium uppercase tracking-[0.16em] text-ivory/65 transition-colors hover:text-gold"
+                to={link.href}
+                className={cn(
+                  "rounded-full px-4 py-2 text-[12px] font-medium text-ink/65 transition-colors hover:text-ink",
+                  linkIsActive(link.href) && "bg-gold/20 text-ink",
+                )}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="#get-report"
-              className="hidden items-center gap-2 border border-gold/60 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:bg-gold hover:text-ink sm:flex"
+          <div className="flex items-center justify-end gap-3">
+            <Link
+              to="/#get-report"
+              className="hidden rounded-full bg-gold px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-ivory sm:inline-flex"
             >
               Get My Report
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            </Link>
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center border border-ivory/20 text-ivory lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-gold hover:text-primary lg:hidden"
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
@@ -102,7 +178,7 @@ export const Header = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[55] bg-ink/70 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[55] bg-ink/25 backdrop-blur-sm lg:hidden"
               aria-hidden="true"
             />
             <motion.div
@@ -114,50 +190,60 @@ export const Header = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 z-[60] flex w-[86%] max-w-sm flex-col overflow-y-auto border-l border-gold/25 bg-ink px-7 pb-9 pt-6 text-ivory shadow-celestial lg:hidden"
+              className="fixed inset-y-0 right-0 z-[60] flex w-[86%] max-w-sm flex-col overflow-y-auto rounded-l-3xl border-l border-gold/25 bg-ivory px-7 pb-9 pt-6 text-ink shadow-celestial lg:hidden"
             >
               <div className="flex items-center justify-between">
-                <a
-                  href="#top"
-                  onClick={(event) => handleMobileNavigation(event, "#top")}
+                <Link
+                  to="/"
+                  onClick={(event) => handleMobileNavigation(event, "/")}
                   className="flex items-center gap-3"
                   aria-label="AstroPalm home"
                 >
                   <BrandMark className="h-8 w-8 text-gold" />
-                  <span className="font-serif text-2xl font-semibold leading-none">AstroPalm</span>
-                </a>
+                  <span className="text-xl font-semibold lowercase leading-none">astropalm</span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex h-10 w-10 items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold/50 hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-gold hover:text-primary"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               <div className="mt-9 flex flex-col">
+                <motion.a
+                  href="/"
+                  initial={{ opacity: 0, x: 26 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.1 }}
+                  onClick={(event) => handleMobileNavigation(event, "/")}
+                  className="border-b border-ink/10 py-4 text-2xl text-ink transition-colors hover:text-primary"
+                >
+                  Home
+                </motion.a>
                 {navLinks.map((link, index) => (
                   <motion.a
                     key={link.href}
                     href={link.href}
                     initial={{ opacity: 0, x: 26 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + index * 0.05 }}
+                    transition={{ delay: 0.15 + index * 0.05 }}
                     onClick={(event) => handleMobileNavigation(event, link.href)}
-                    className="border-b border-ivory/10 py-4 font-serif text-2xl text-ivory transition-colors hover:text-gold"
+                    className="border-b border-ink/10 py-4 text-2xl text-ink transition-colors hover:text-primary"
                   >
                     {link.label}
                   </motion.a>
                 ))}
                 <a
-                  href="#get-report"
-                  onClick={(event) => handleMobileNavigation(event, "#get-report")}
-                  className="mt-7 flex items-center justify-center gap-2 bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ink"
+                  href="/#get-report"
+                  onClick={(event) => handleMobileNavigation(event, "/#get-report")}
+                  className="mt-7 flex items-center justify-center rounded-full bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:bg-ink hover:text-ivory"
                 >
-                  Get My Report <ArrowUpRight className="h-4 w-4" />
+                  Get My Report
                 </a>
-                <p className="mt-6 text-[11px] uppercase tracking-[0.16em] text-ivory/45">
+                <p className="mt-6 text-[11px] uppercase tracking-[0.16em] text-ink/45">
                   Ancient Vedic Hastarekha Shastra
                 </p>
               </div>

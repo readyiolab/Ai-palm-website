@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { BrandMark } from "@/components/BrandMark";
 import { navLinks, offer } from "@/data/astropalm";
 import {
@@ -31,53 +32,53 @@ export const Footer = () => {
   const activePolicy = policy ? policies[policy] : null;
 
   return (
-    <footer className="bg-ink text-ivory">
+    <footer className="border-t border-ink/10 bg-ivory text-ink">
       <div className="container-full grid gap-12 py-14 md:grid-cols-[1.5fr_0.7fr_0.7fr_0.8fr] md:py-20">
         <div className="max-w-sm">
-          <a href="#top" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <BrandMark className="h-11 w-11 text-gold" />
             <span className="font-serif text-3xl font-semibold">AstroPalm</span>
-          </a>
-          <p className="mt-5 text-sm leading-7 text-ivory/55">
+          </Link>
+          <p className="mt-5 text-sm leading-7 text-ink/55">
             Your Vedic Destiny Blueprint — authentic Hastarekha and chart insights, delivered with clarity for career, relationships, and life direction.
           </p>
-          <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.24em] text-gold/70">
+          <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.24em] text-primary">
             Ancient Vedic Hastarekha Shastra
           </p>
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Product</h2>
+          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">Product</h2>
           <ul className="mt-5 space-y-3.5">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a className="text-sm text-ivory/55 transition-colors hover:text-gold" href={link.href}>
+                <Link className="text-sm text-ink/55 transition-colors hover:text-primary" to={link.href}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Explore</h2>
+          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">Explore</h2>
           <ul className="mt-5 space-y-3.5">
-            <li><a className="text-sm text-ivory/55 transition-colors hover:text-gold" href="#about">About Us</a></li>
-            <li><a className="text-sm text-ivory/55 transition-colors hover:text-gold" href="#blueprint">The Report</a></li>
-            <li><a className="text-sm text-ivory/55 transition-colors hover:text-gold" href="#testimonials">Testimonials</a></li>
-            <li><a className="text-sm text-ivory/55 transition-colors hover:text-gold" href="#faq">Contact & Support</a></li>
+            <li><Link className="text-sm text-ink/55 transition-colors hover:text-primary" to="/#about">About Us</Link></li>
+            <li><Link className="text-sm text-ink/55 transition-colors hover:text-primary" to="/#blueprint">The Report</Link></li>
+            <li><Link className="text-sm text-ink/55 transition-colors hover:text-primary" to="/#testimonials">Testimonials</Link></li>
+            <li><Link className="text-sm text-ink/55 transition-colors hover:text-primary" to="/#faq">Contact & Support</Link></li>
           </ul>
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Legal</h2>
+          <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">Legal</h2>
           <ul className="mt-5 space-y-3.5">
             {(["privacy", "terms", "refund"] as const).map((item) => (
               <li key={item}>
                 <button
                   type="button"
                   onClick={() => setPolicy(item)}
-                  className="text-left text-sm text-ivory/55 transition-colors hover:text-gold"
+                  className="text-left text-sm text-ink/55 transition-colors hover:text-primary"
                 >
                   {item === "privacy" ? "Privacy Policy" : item === "terms" ? "Terms of Service" : "Refund Policy"}
                 </button>
@@ -87,15 +88,15 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10">
-        <div className="container-full flex flex-col gap-2 py-6 text-xs text-ivory/35 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-ink/10">
+        <div className="container-full flex flex-col gap-2 py-6 text-xs text-ink/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 AstraVeda Palmistry. All rights reserved.</p>
           <p>Private · Vedic · Premium PDF</p>
         </div>
       </div>
 
       <Dialog open={policy !== null} onOpenChange={(open) => !open && setPolicy(null)}>
-        <DialogContent className="border-gold/25 bg-ivory text-ink sm:max-w-xl">
+        <DialogContent className="rounded-3xl border-gold/25 bg-ivory text-ink sm:max-w-xl">
           <DialogHeader>
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">AstroPalm</p>
             <DialogTitle className="font-serif text-3xl font-medium">{activePolicy?.title}</DialogTitle>
