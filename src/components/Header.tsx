@@ -6,8 +6,6 @@ import { BrandMark } from "@/components/BrandMark";
 import { navLinks } from "@/data/astropalm";
 import { cn } from "@/lib/utils";
 
-const homeSectionIds = ["top", "features", "how-it-works", "faq", "get-report"] as const;
-
 const isRouteLink = (href: string) => href.startsWith("/") && !href.includes("#");
 
 export const Header = () => {
@@ -15,40 +13,10 @@ export const Header = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState("/#top");
   const onHome = location.pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-
-      if (location.pathname === "/pricing") {
-        setActiveHref("/pricing");
-        return;
-      }
-
-      if (location.pathname !== "/") return;
-
-      const marker = window.scrollY + window.innerHeight * 0.28;
-      let current = "/#top";
-
-      const sections = homeSectionIds
-        .map((id) => {
-          const el = document.getElementById(id);
-          return el ? { id, top: el.offsetTop } : null;
-        })
-        .filter((section): section is { id: (typeof homeSectionIds)[number]; top: number } => Boolean(section))
-        .sort((a, b) => a.top - b.top);
-
-      for (const section of sections) {
-        if (section.top <= marker) {
-          current = section.id === "top" ? "/#top" : `/#${section.id}`;
-        }
-      }
-
-      setActiveHref(current);
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -103,9 +71,8 @@ export const Header = () => {
   };
 
   const linkIsActive = (href: string) => {
-    if (href === "/pricing") return location.pathname === "/pricing";
-    if (href === "/#top") return onHome && (activeHref === "/#top" || activeHref === "/");
-    return onHome && activeHref === href;
+    if (href === "/#top") return onHome;
+    return location.pathname === href;
   };
 
   return (
@@ -125,15 +92,8 @@ export const Header = () => {
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
-            <Link
-              to="/"
-              className={cn(
-                "rounded-full px-4 py-2 text-[12px] font-medium text-ink/65 transition-colors hover:text-ink",
-                linkIsActive("/#top") && "bg-gold/20 text-ink",
-              )}
-            >
-              Home
-            </Link>
+            
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}

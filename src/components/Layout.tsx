@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { CursorSpotlight } from "./CursorSpotlight";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { Seo } from "./Seo";
 
 interface LayoutProps {
   children: ReactNode;
@@ -30,6 +31,7 @@ const pageVariants = {
 export const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col">
+      <Seo />
       <Header />
       <CursorSpotlight />
       <motion.main

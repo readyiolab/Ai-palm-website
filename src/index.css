@@ -115,14 +115,6 @@
     @apply scale-x-100;
   }
 
-  .celestial-grid {
-    background-image:
-      radial-gradient(circle at 12% 18%, hsl(var(--gold) / 0.12) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 83% 28%, hsl(var(--gold) / 0.1) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 62% 82%, hsl(var(--gold) / 0.08) 0 1px, transparent 1.5px);
-    background-size: 190px 190px, 250px 250px, 310px 310px;
-  }
-
   .shadow-celestial {
     box-shadow: 0 22px 65px hsl(var(--ink) / 0.13);
   }
@@ -200,5 +192,18 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation-iteration-count: infinite !important;
+  }
+
+  .animate-marquee {
+    animation-duration: 40s !important;
+  }
+
+  .animate-marquee-reverse {
+    animation-duration: 46s !important;
   }
 }

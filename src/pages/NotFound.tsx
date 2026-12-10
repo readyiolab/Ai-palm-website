@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/BrandMark";
 
 const NotFound = () => (
   <Layout>
-    <section className="celestial-grid flex min-h-[65vh] items-center bg-ivory py-24 text-center">
+    <section className="flex min-h-[65vh] items-center bg-ivory py-24 text-center">
       <div className="container-narrow">
         <BrandMark className="mx-auto mb-8 h-16 w-16 text-gold" />
         <p className="font-serif text-8xl leading-none text-gold/45">404</p>

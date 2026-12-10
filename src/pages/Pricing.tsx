@@ -21,7 +21,6 @@ const Pricing = () => {
     <Layout>
       <div className="overflow-hidden">
         <section className="relative border-b border-ink/10 bg-ivory pt-28 pb-16 md:pt-36 md:pb-20">
-          <div className="absolute inset-0 celestial-grid opacity-70" aria-hidden />
           <div className="relative container-full">
             <Reveal className="mx-auto max-w-3xl text-center">
               <div className="flex justify-center">
@@ -38,7 +37,7 @@ const Pricing = () => {
           </div>
         </section>
 
-        <section id="plans" className="celestial-grid bg-secondary/35 py-20 text-ink md:py-28">
+        <section id="plans" className="bg-secondary/35 py-20 text-ink md:py-28">
           <div className="container-full">
             <div className="grid gap-5 lg:grid-cols-3">
               {membershipPlans.map((plan, index) => (
